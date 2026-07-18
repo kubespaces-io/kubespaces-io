@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KubeSpaces — Tenant as a Service for Kubernetes</title>
+  <meta name="description" content="KubeSpaces is the open control plane for virtual Kubernetes tenants. Isolated clusters-in-clusters, self-service portal, SSO and CLI — open source, Apache 2.0.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="KubeSpaces — Tenant as a Service for Kubernetes">
+  <meta property="og:description" content="Isolated virtual clusters on the Kubernetes you already run. Self-service, GitOps-native, 100% open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kubespaces.io">
+</head>
+<body>
+
+<header class="site-header">
+  <nav aria-label="Main navigation">
+    <a class="wordmark" href="/">kube<em>spaces</em></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="https://docs.kubespaces.io">Docs</a>
+      <a class="nav-cta" href="https://github.com/kubespaces-io/kubespaces">GitHub&nbsp;↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="kicker">Open source · Apache 2.0</p>
+      <h1 id="hero-heading">Turn Kubernetes into<br><span class="accent">Tenant as a Service.</span></h1>
+      <p class="lede">
+        Give every team an isolated Kubernetes cluster — own API server, own CRDs,
+        own RBAC — on the clusters you already run. No new VMs, no cluster sprawl,
+        no waiting for the platform team.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quickstart">helm install kubespaces</a>
+        <a class="btn btn-ghost" href="https://github.com/kubespaces-io/kubespaces">Star on GitHub</a>
+      </div>
+    </div>
+    <div class="hero-terminal" role="img" aria-label="Terminal session creating a tenant with spacectl">
+      <div class="term-bar"><span></span><span></span><span></span><p>spacectl</p></div>
+      <pre><code><span class="p">$</span> spacectl tenant create team-atlas --cpu 8 --memory 16Gi
+<span class="ok">tenant/team-atlas created</span>
+<span class="p">$</span> spacectl tenant get team-atlas --wait
+<span class="dim">PHASE</span>  Provisioning … <span class="ok">Ready</span> <span class="dim">(41s)</span>
+<span class="p">$</span> spacectl tenant kubeconfig team-atlas --merge
+<span class="ok">✔</span> context <span class="str">"kubespaces-team-atlas"</span> written
+<span class="p">$</span> kubectl config use-context kubespaces-team-atlas
+<span class="p">$</span> kubectl get namespaces
+<span class="dim">NAME              STATUS   AGE
+default           Active   45s
+kube-system       Active   45s</span></code></pre>
+    </div>
+  </section>
+
+  <section class="problem" aria-labelledby="problem-heading">
+    <h2 id="problem-heading"><span class="num">01</span>The multi-tenancy trap</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>A cluster per team</h3>
+        <p>Real isolation — and a fleet of half-idle control planes, each with its
+        own upgrades, add-ons, bills and 3&nbsp;a.m. pages. Sprawl is the tax.</p>
+      </div>
+      <div class="col">
+        <h3>A namespace per team</h3>
+        <p>Cheap — until two teams need different CRD versions, cluster-wide
+        controllers, or admin inside their slice. Namespaces don't isolate.</p>
+      </div>
+      <div class="col col-answer">
+        <h3>A tenant per team</h3>
+        <p>A full virtual cluster inside your existing one: dedicated API server,
+        CRDs and RBAC, scheduled as pods. Isolation of a cluster, cost of a
+        namespace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-heading">
+    <h2 id="how-heading"><span class="num">02</span>How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3>Ask for a tenant</h3>
+        <p>Portal, <code>spacectl</code>, or <code>kubectl apply</code> — a tenant
+        is just a <code>Tenant</code> custom resource. Put it in git and it's
+        GitOps like everything else.</p>
+      </li>
+      <li>
+        <h3>The operator reconciles</h3>
+        <p>Namespace, quotas, limits, a vCluster control plane, routing — provisioned
+        and repaired continuously. State lives in the CR, not in a database you
+        have to trust.</p>
+      </li>
+      <li>
+        <h3>Ship</h3>
+        <p>Download the kubeconfig and it's a normal cluster: install operators,
+        create CRDs, break things — inside the walls. Expose apps through the
+        shared gateway with hostname policy enforced.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="features-heading">
+    <h2 id="features-heading"><span class="num">03</span>What's in the box</h2>
+    <dl class="feature-grid">
+      <div><dt>Real isolation</dt><dd>Per-tenant API server, CRDs, RBAC and versions — powered by vCluster.</dd></div>
+      <div><dt>Self-service portal</dt><dd>Create, inspect and delete tenants without filing a ticket.</dd></div>
+      <div><dt>GitOps-native</dt><dd><code>tenants.kubespaces.io</code> CRD — Flux and Argo speak it natively.</dd></div>
+      <div><dt>SSO from day one</dt><dd>Keycloak bundled, or bring any OIDC provider.</dd></div>
+      <div><dt>Quotas &amp; limits</dt><dd>CPU, memory and storage budgets per tenant, enforced by the host.</dd></div>
+      <div><dt>One helm install</dt><dd>API, portal, Postgres, Keycloak and operator in a single umbrella chart.</dd></div>
+      <div><dt>Gateway API routing</dt><dd>Tenant API servers and apps exposed through modern, standard networking.</dd></div>
+      <div><dt>Actually open</dt><dd>Every component Apache 2.0. No paywalled control plane, no seat limits.</dd></div>
+    </dl>
+  </section>
+
+  <section class="quickstart" id="quickstart" aria-labelledby="quickstart-heading">
+    <h2 id="quickstart-heading"><span class="num">04</span>Ten minutes to your first tenant</h2>
+    <pre class="shell"><code>helm install kubespaces oci://ghcr.io/kubespaces-io/charts/kubespaces \
+  --namespace kubespaces --create-namespace
+
+kubectl apply -f - &lt;&lt;EOF
+apiVersion: kubespaces.io/v1alpha1
+kind: Tenant
+metadata:
+  name: demo
+spec:
+  owner: you@example.com
+EOF</code></pre>
+    <p class="quickstart-note">
+      Works on kind. No domain, no load balancer, no cloud account required —
+      those come when you're ready to go to production.
+      <a href="https://docs.kubespaces.io">Read the docs&nbsp;→</a>
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <p class="wordmark">kube<em>spaces</em></p>
+      <p class="foot-tag">The open control plane for virtual Kubernetes tenants.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/kubespaces-io/kubespaces">GitHub</a>
+      <a href="https://docs.kubespaces.io">Documentation</a>
+      <a href="https://github.com/kubespaces-io/kubespaces/blob/main/LICENSE">Apache 2.0 license</a>
+    </nav>
+  </div>
+  <p class="foot-credit">
+    © 2026 KubeSpaces contributors. Built on
+    <a href="https://github.com/loft-sh/vcluster">vCluster</a> (Apache 2.0) —
+    great technology, credited gladly.
+  </p>
+</footer>
+
+</body>
+</html>
