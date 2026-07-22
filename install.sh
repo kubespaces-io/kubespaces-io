@@ -22,8 +22,12 @@ esac
 
 version="${KUBESPACES_VERSION:-}"
 if [ -z "$version" ]; then
-  version=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" |
-    grep '"tag_name"' | head -1 | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/')
+  # Resolve the latest tag from the releases/latest redirect — unlike the
+  # GitHub API, this is not rate-limited for anonymous users.
+  version=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+    "https://github.com/${REPO}/releases/latest")
+  version=${version##*/}
+  [ "$version" != "latest" ] || version=""
 fi
 [ -n "$version" ] || { echo "error: could not determine latest version" >&2; exit 1; }
 
