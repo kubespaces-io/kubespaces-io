@@ -1,11 +1,11 @@
 #!/bin/sh
-# KubeSpaces spacectl installer
+# KubeSpaces CLI installer
 #   curl -fsSL https://kubespaces.io/install.sh | sh
-# Env overrides: SPACECTL_VERSION (e.g. v0.1.0), SPACECTL_INSTALL_DIR
+# Env overrides: KUBESPACES_VERSION (e.g. v0.1.0), KUBESPACES_INSTALL_DIR
 set -eu
 
 REPO="kubespaces-io/kubespaces"
-BINARY="spacectl"
+BINARY="kubespaces"
 
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 case "$os" in
@@ -20,7 +20,7 @@ case "$arch" in
   *) echo "error: unsupported architecture: $arch" >&2; exit 1 ;;
 esac
 
-version="${SPACECTL_VERSION:-}"
+version="${KUBESPACES_VERSION:-}"
 if [ -z "$version" ]; then
   version=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" |
     grep '"tag_name"' | head -1 | sed -E 's/.*"tag_name": *"([^"]+)".*/\1/')
@@ -57,7 +57,7 @@ fi
 
 tar -xzf "$tmp/$artifact" -C "$tmp" "$BINARY"
 
-install_dir="${SPACECTL_INSTALL_DIR:-}"
+install_dir="${KUBESPACES_INSTALL_DIR:-}"
 if [ -z "$install_dir" ]; then
   if [ -w /usr/local/bin ]; then
     install_dir=/usr/local/bin

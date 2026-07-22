@@ -44,13 +44,13 @@
         <a class="btn btn-ghost" href="https://github.com/kubespaces-io/kubespaces">Star on GitHub</a>
       </div>
     </div>
-    <div class="hero-terminal" role="img" aria-label="Terminal session creating a tenant with spacectl">
-      <div class="term-bar"><span></span><span></span><span></span><p>spacectl</p></div>
-      <pre><code><span class="p">$</span> spacectl tenant create team-atlas --cpu 8 --memory 16Gi
+    <div class="hero-terminal" role="img" aria-label="Terminal session creating a the kubespaces CLI">
+      <div class="term-bar"><span></span><span></span><span></span><p>kubespaces</p></div>
+      <pre><code><span class="p">$</span> kubespaces tenant create team-atlas --cpu 8 --memory 16Gi
 <span class="ok">tenant/team-atlas created</span>
-<span class="p">$</span> spacectl tenant get team-atlas --wait
+<span class="p">$</span> kubespaces tenant get team-atlas --wait
 <span class="dim">PHASE</span>  Provisioning … <span class="ok">Ready</span> <span class="dim">(41s)</span>
-<span class="p">$</span> spacectl tenant kubeconfig team-atlas --merge
+<span class="p">$</span> kubespaces tenant kubeconfig team-atlas --merge
 <span class="ok">✔</span> context <span class="str">"kubespaces-team-atlas"</span> written
 <span class="p">$</span> kubectl config use-context kubespaces-team-atlas
 <span class="p">$</span> kubectl get namespaces
@@ -87,7 +87,7 @@ kube-system       Active   45s</span></code></pre>
     <ol class="steps">
       <li>
         <h3>Ask for a tenant</h3>
-        <p>Portal, <code>spacectl</code>, or <code>kubectl apply</code> — a tenant
+        <p>Portal, <code>kubespaces</code>, or <code>kubectl apply</code> — a tenant
         is just a <code>Tenant</code> custom resource. Put it in git and it's
         GitOps like everything else.</p>
       </li>
