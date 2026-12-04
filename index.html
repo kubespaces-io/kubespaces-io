@@ -123,7 +123,9 @@ kube-system       Active   45s</span></code></pre>
   <section class="quickstart" id="quickstart" aria-labelledby="quickstart-heading">
     <h2 id="quickstart-heading"><span class="num">04</span>Ten minutes to your first tenant</h2>
     <pre class="shell"><code>helm install kubespaces oci://ghcr.io/kubespaces-io/charts/kubespaces \
-  --namespace kubespaces --create-namespace
+  --version 0.9.4 \
+  --namespace kubespaces --create-namespace \
+  --set operator.enabled=true
 
 kubectl apply -f - &lt;&lt;EOF
 apiVersion: kubespaces.io/v1alpha1
